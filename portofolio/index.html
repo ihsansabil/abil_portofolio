@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MYPortofolio</title>
+
+<!-- Tailwind -->
+<script defer src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+<style>
+:root {
+  --accent:#08a0ff;
+  --muted:rgba(255,255,255,.75);
+  --glass-bg:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.1);
+  --bg:linear-gradient(135deg,#0b1020,#07060b);
+  --text:#fff;
+  --radius:14px;
+}
+.light {
+  --accent:#2563eb;
+  --muted:rgba(17,24,39,.7);
+  --glass-bg:rgba(255,255,255,.88);
+  --glass-border:rgba(0,0,0,.06);
+  --bg:linear-gradient(180deg,#f8fafc,#eef2f7);
+  --text:#0b1220;
+}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Poppins",sans-serif;
+  transition:.3s ease;
+}
+.glass {
+  backdrop-filter:blur(10px) saturate(120%);
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  transition: all 0.3s ease;
+}
+.glass:hover { transform:translateY(-4px); box-shadow:0 12px 24px rgba(0,0,0,0.3); }
+.avatar { width:12rem; height:12rem; border-radius:9999px; overflow:hidden; transition: transform 0.5s ease; }
+.avatar:hover { transform: scale(1.05); }
+.project-img { transition: transform 0.3s ease; }
+.project-img:hover { transform: scale(1.03); }
+.toggle { width:44px;height:26px; background:rgba(255,255,255,0.1); border-radius:9999px; display:flex;align-items:center; padding:3px; cursor:pointer; }
+.toggle .dot { width:20px;height:20px; background:#fff;border-radius:9999px; transition:.25s; }
+.light .toggle .dot { transform:translateX(16px); }
+a { transition: all 0.3s ease; }
+.neon-btn:hover { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+/* Animations */
+@keyframes blob { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-50px) scale(1.1);} 66%{transform:translate(-20px,20px) scale(0.9);} }
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay:2s; }
+.animate-fadeIn { opacity:0; animation:fadeIn 1s forwards; }
+.delay-200 { animation-delay:0.2s; }
+.delay-400 { animation-delay:0.4s; }
+@keyframes fadeIn { to { opacity:1; } }
+</style>
+</head>
+<body class="noise">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 px-4 py-3 z-50 bg-transparent">
+  <div class="glass max-w-6xl mx-auto flex items-center justify-between rounded-xl px-4 py-2">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-3 font-bold text-lg">
+      <div class="w-10 h-10 bg-blue-400 rounded-lg flex items-center justify-center font-black text-black">IS</div>
+      <span class="hidden sm:block">Ihsan</span>
+    </a>
+
+    <!-- Menu Desktop -->
+    <div class="hidden md:flex gap-6 text-sm font-medium">
+      <a href="#home" class="hover:text-blue-400 transition">Home</a>
+      <a href="#about" class="hover:text-blue-400 transition">About</a>
+      <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+      <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
+      <a href="#links" class="hover:text-blue-400 transition">Links</a>
+      <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Theme Toggle -->
+      <button id="themeToggle" class="toggle">
+        <div class="dot"></div>
+      </button>
+
+      <!-- Music Control -->
+      <button id="musicControl" class="flex items-center gap-2 px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-full text-sm font-medium shadow transition">
+        <span id="musicIcon">▶️</span>
+        <span>Music</span>
+      </button>
+
+      <!-- Hire Me -->
+      <a href="#contact" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-full text-sm font-medium shadow transition">Hire Me</a>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-blue-500 hover:bg-opacity-20 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40">
+  <div class="bg-gray-900 bg-opacity-95 w-3/4 max-w-sm h-full p-6 flex flex-col gap-6">
+    <a href="#home" class="text-white font-medium hover:text-blue-400 transition">Home</a>
+    <a href="#about" class="text-white font-medium hover:text-blue-400 transition">About</a>
+    <a href="#skills" class="text-white font-medium hover:text-blue-400 transition">Skills</a>
+    <a href="#projects" class="text-white font-medium hover:text-blue-400 transition">Projects</a>
+    <a href="#links" class="text-white font-medium hover:text-blue-400 transition">Links</a>
+    <a href="#contact" class="text-white font-medium hover:text-blue-400 transition">Contact</a>
+  </div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/DONGKER.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section id="home" class="min-h-[80vh] flex items-center justify-center px-6 pt-24">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    <div data-aos="fade-right" class="space-y-6">
+      <h1 class="text-4xl md:text-6xl font-extrabold">
+        Halo, Saya <span class="text-blue-400">Ihsan</span>
+      </h1>
+      <p class="text-lg opacity-80">Saya membangun website modern, e-commerce, dashboard, dan UI/UX premium.</p>
+      <div class="flex gap-4">
+        <a href="#projects" class="px-6 py-3 bg-blue-500 rounded-full font-semibold hover:bg-blue-600 transition">Lihat Proyek</a>
+        <a href="#contact" class="px-6 py-3 glass rounded-full text-sm hover:scale-105 transition">Hubungi</a>
+      </div>
+      <div>
+        <span class="text-sm opacity-70">I am</span>
+        <div id="typed" class="text-xl font-semibold mt-1 h-6"></div>
+      </div>
+    </div>
+    <div data-aos="fade-left" class="flex justify-center">
+      <div class="avatar glass shadow-lg">
+        <img src="image/abil.jpg" class="object-cover w-full h-full" loading="lazy" alt="Ihsan">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-16 px-6">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-blue-400 mb-6" data-aos="fade-up">About Me</h2>
+    <div class="glass p-6 rounded-xl" data-aos="fade-up">
+      <p class="mb-4 opacity-90">Fresh Graduate Web Developer dengan fokus pada antarmuka web modern, animasi mulus, dan performa tinggi.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-semibold">Tech</h3>
+          <p class="text-sm opacity-70 mt-1">PHP • MySQL • JS • Tailwind • React</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">Services</h3>
+          <p class="text-sm opacity-70 mt-1">Frontend • Backend • UI/UX • Deployment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-blue-400 text-center mb-10" data-aos="zoom-in">Skills</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass p-6 rounded-xl text-center flex flex-col items-center" data-aos="fade-up">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" class="w-20 h-20 mb-4 mx-auto" loading="lazy">
+        <h4 class="font-bold text-xl">Frontend</h4>
+        <p class="text-sm opacity-70 mt-2">HTML • CSS • JS • Tailwind</p>
+      </div>
+      <div class="glass p-6 rounded-xl text-center flex flex-col items-center" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://cdn-icons-png.flaticon.com/512/919/919825.png" class="w-20 h-20 mb-4 mx-auto" loading="lazy">
+        <h4 class="font-bold text-xl">Backend</h4>
+        <p class="text-sm opacity-70 mt-2">PHP • MySQL • REST API</p>
+      </div>
+      <div class="glass p-6 rounded-xl text-center flex flex-col items-center" data-aos="fade-up" data-aos-delay="160">
+        <img src="image/figma.png" class="w-20 h-20 mb-4 mx-auto" loading="lazy">
+        <h4 class="font-bold text-xl">Design</h4>
+        <p class="text-sm opacity-70 mt-2">UI/UX • Prototyping • Figma</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-blue-400 text-center mb-10" data-aos="zoom-in">Projects</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass rounded-xl overflow-hidden shadow cursor-pointer" data-aos="fade-up">
+        <img src="image/porto.png" class="h-44 w-full object-cover project-img" loading="lazy" alt="Portfolio">
+        <div class="p-6"><h3 class="font-bold">Portfolio Premium</h3><p class="text-sm opacity-70 mt-1">Website modern dengan animasi.</p></div>
+      </div>
+      <div class="glass rounded-xl overflow-hidden shadow cursor-pointer" data-aos="fade-up" data-aos-delay="80">
+        <img src="image/e-wallet.png" class="h-44 w-full object-cover project-img" loading="lazy" alt="E-wallet">
+        <div class="p-6"><h3 class="font-bold">E-wallet</h3><p class="text-sm opacity-70 mt-1">Transaksi Digital Cepat, Aman, dan Mudah!</p></div>
+      </div>
+      <div class="glass rounded-xl overflow-hidden shadow cursor-pointer" data-aos="fade-up" data-aos-delay="160">
+        <img src="image/onlinetoko.png" class="h-44 w-full object-cover project-img" loading="lazy" alt="Toko Online">
+        <div class="p-6"><h3 class="font-bold">Toko_Online</h3><p class="text-sm opacity-70 mt-1">Pengalaman belanja cepat dan aman.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL LINKS -->
+<section id="links" class="py-16 px-6 text-center">
+  <h2 class="text-3xl font-bold text-blue-400 mb-10" data-aos="fade-up">Social Links</h2>
+  <div class="flex flex-wrap justify-center gap-6 max-w-xl mx-auto" data-aos="fade-up">
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@thedreamceaft40" target="_blank" class="glass w-44 h-16 rounded-xl flex items-center gap-4 justify-center transition-transform transform hover:scale-105 hover:shadow-lg hover:shadow-[#69C9D0]/50 hover:border-[#69C9D0]">
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok Icon" class="w-8 h-8" loading="eager">
+      <span class="font-semibold" style="color: var(--text)">TikTok</span>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/ihsan.sbl_" target="_blank" class="glass w-44 h-16 rounded-xl flex items-center gap-4 justify-center transition-transform transform hover:scale-105 hover:shadow-lg hover:shadow-[#E1306C]/50 hover:border-[#E1306C]">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram Icon" class="w-8 h-8" loading="eager">
+      <span class="font-semibold" style="color: var(--text)">Instagram</span>
+    </a>
+    <!-- Glints -->
+    <a href="https://glints.com/id/users/Ihsan Sabil" target="_blank" class="glass w-44 h-16 rounded-xl flex items-center gap-4 justify-center transition-transform transform hover:scale-105 hover:shadow-lg hover:shadow-[#6E2EDC]/50 hover:border-[#6E2EDC]">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968928.png" alt="Glints Icon" class="w-8 h-8" loading="eager">
+      <span class="font-semibold" style="color: var(--text)">Glints</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6 relative flex flex-col items-center justify-center text-center overflow-hidden">
+  <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+  <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+  <h2 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 mb-4 animate-fadeIn">Contact Me</h2>
+  <p class="opacity-80 mb-12 text-lg md:text-xl animate-fadeIn delay-200">Isi form ini, saya akan menerima pesan langsung ke WhatsApp!</p>
+
+  <form id="contactForm" class="w-full max-w-lg glass p-10 rounded-3xl shadow-2xl space-y-6 animate-fadeIn delay-400">
+    <input type="text" id="name" placeholder="Nama Anda" required class="w-full px-6 py-4 rounded-xl border border-transparent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 text-lg font-medium transition transform hover:scale-105" style="background: var(--glass-bg); color: var(--text); border-color: var(--glass-border);">
+    <input type="email" id="email" placeholder="Email Anda" required class="w-full px-6 py-4 rounded-xl border border-transparent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 text-lg font-medium transition transform hover:scale-105" style="background: var(--glass-bg); color: var(--text); border-color: var(--glass-border);">
+    <textarea id="message" rows="5" placeholder="Tulis pesan Anda..." required class="w-full px-6 py-4 rounded-xl border border-transparent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 text-lg font-medium transition transform hover:scale-105" style="background: var(--glass-bg); color: var(--text); border-color: var(--glass-border);"></textarea>
+    <button type="submit" class="w-full px-6 py-4 bg-blue-500 hover:bg-blue-600 rounded-xl font-bold text-lg neon-btn transition">Kirim Pesan</button>
+  </form>
+</section>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ once:true });
+
+// Hamburger Menu
+const mobileBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+mobileBtn.onclick = () => mobileMenu.classList.toggle("hidden");
+
+// Theme toggle
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.onclick = () => document.body.classList.toggle("light");
+
+// Music control
+const musicBtn = document.getElementById("musicControl");
+const bgMusic = document.getElementById("bgMusic");
+const musicIcon = document.getElementById("musicIcon");
+musicBtn.onclick = () => {
+  if(bgMusic.paused){ bgMusic.play(); musicIcon.textContent="⏸️"; }
+  else{ bgMusic.pause(); musicIcon.textContent="▶️"; }
+};
+
+// Typed effect
+const typedText = ["Web Developer","UI/UX Designer","Freelancer"];
+let i=0, j=0, current="";
+function typeEffect(){
+  if(i>=typedText.length)i=0;
+  current = typedText[i].substring(0,j+1);
+  document.getElementById("typed").textContent=current;
+  j++;
+  if(j==typedText[i].length){ j=0; i++; setTimeout(typeEffect,1000); }
+  else setTimeout(typeEffect,150);
+}
+typeEffect();
+</script>
+</body>
+</html>
